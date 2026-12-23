@@ -1,0 +1,39 @@
+[workspace]
+exclude = ["wasm_dsp_demo"]
+members = [
+    ".",
+    "plugins/natokeio_track_strip",
+    "plugins/natokeio_master_console",
+]
+
+[package]
+name = "natokeio_mpc_forge"
+version = "0.1.0"
+edition = "2021"
+description = "Dual-arch Haswell AVX2 + ARMv7-A NEON Rust audio DSP, bass stem slicer, stepless quantizer, and Akai MPC .xpm generator"
+
+[lib]
+name = "natokeio_mpc_forge"
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "mpc-forge"
+path = "src/bin/mpc-forge.rs"
+
+[features]
+default = ["vst-entry"]
+vst-entry = []
+
+[dependencies]
+hound = "3.5"
+midly = "0.5"
+realfft = "3.4"
+rtrb = "0.3"
+wide = "0.7"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

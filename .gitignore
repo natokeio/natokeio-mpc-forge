@@ -1,0 +1,14 @@
+/target
+**/target
+*.bak*
+lacie_og_vault/
+dist/
+bundle/
+wasm_dsp_demo/dist/
+wasm_dsp_demo/web/*.wasm
+*.wav
+*.mp3
+*.so
+*.dll
+*.zip
+.DS_Store

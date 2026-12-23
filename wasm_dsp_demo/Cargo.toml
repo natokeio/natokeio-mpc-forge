@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "natokeio_wasm_dsp"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-allocation Rust WASM SIMD128 AudioWorklet DSP engine extracted from Natokeio MPC Forge (VoIP Call Enhancer + Broadcast Vocal Strip)"
+
+[lib]
+name = "natokeio_wasm_dsp"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wide = "0.7"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
